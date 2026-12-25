@@ -834,8 +834,9 @@ func (f *fsm) established() (fsmState, error) {
 			closeCh:        make(chan struct{}),
 		}
 		defer func() {
-			close(closeKAManagerCh)
 			close(writer.closeCh)
+			close(closeKAManagerCh)
+			<-kaManagerDoneCh
 		}()
 		handler := f.peer.plugin.OnEstablished(f.peer.config, writer)
 
